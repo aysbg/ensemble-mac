@@ -1,0 +1,564 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09078C3970D8CA917C8FFAE6 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE462BA1B91C4B587818966F /* Components.swift */; };
+		33D7B7A8BF5BD27D5504AD5B /* ProgramNoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836A45D012A0A708AC4B58F5 /* ProgramNoteTests.swift */; };
+		349A94F21C371FB984C4F64E /* MusicTheoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02EB65E98EA5538039B202B4 /* MusicTheoryTests.swift */; };
+		3C7BEA5BA7F36AA3A27D4F81 /* WindowMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F89032E49FFEF7B6F3961D8 /* WindowMappingTests.swift */; };
+		3FAE1D28AAF1FC21AE608A73 /* ProgramNoteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FAD1B6DE0CB3208C1F75BAF /* ProgramNoteService.swift */; };
+		4415E2020C0A2EB814F7BC98 /* ScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690B29642E94730D43AA70B5 /* ScoreView.swift */; };
+		57205C4244715E475599207A /* MusicTheory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1D8BEA9AFBB0FD515B4ED5 /* MusicTheory.swift */; };
+		6356BCBFA2B5C07F5DF71D12 /* DebugHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3427EDE2C30DDCADC7854347 /* DebugHarness.swift */; };
+		7E90EDA0133DEF25BF742103 /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A771EF1DBFD438695CABE3CB /* Voice.swift */; };
+		82F8DDE8EC67153478B953A8 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 787428522F9BF2803A7227B6 /* SidebarView.swift */; };
+		847FCE7DA447A3608F1649BD /* EnsembleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B9EBA1243725BB381BC1EC4 /* EnsembleApp.swift */; };
+		8CCF1E9D8CD8E086B7D47EF9 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637FF9911E98022C07034DD2 /* AppModelTests.swift */; };
+		943A567B2496DB3C9C1A0915 /* WindowScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B588DBA62AECA25E1BC8208D /* WindowScanner.swift */; };
+		96F7778116F3FE3550E8BFCE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A7FE3318CED6604D3187CE /* AppModel.swift */; };
+		A77151D313A230E300815FC9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 68A04E1B431D93DFC9D9E463 /* Assets.xcassets */; };
+		AD9AA1DEA919B6AA7F9F2F14 /* SynthEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43F394B257EF2E932256517 /* SynthEngineTests.swift */; };
+		B3CC67B4900BD3B0CEFAEB5D /* SelfTestHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD68548A11BF9C1CB34DBBC /* SelfTestHarness.swift */; };
+		B633C96A7D0F49ED19D93014 /* VoiceLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F38177D64B0DF6E78D0207 /* VoiceLayout.swift */; };
+		B73102A0CA43185F72E2FAE8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA71E9D0FFDD1AD1DCCE4EF1 /* Theme.swift */; };
+		C48F735037D277F3B8486E0C /* VoiceChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80577F12AB375E127CE7CEEE /* VoiceChipView.swift */; };
+		C6928E5620A2ADE8D9C90087 /* SynthEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A6653C33D9DC188A014268 /* SynthEngine.swift */; };
+		CF709AFDDD0DEA9F00044908 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DAD41F27727708BDD9E0003 /* MainView.swift */; };
+		ED3FFF6154B262FE2177AE60 /* EmptyStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CF906503427CEF6E1B6E32D /* EmptyStageView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6C04553A5FDE1E67E46CA5A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 712547320BFB381448628DC0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9837D658CBD2C903824F286D;
+			remoteInfo = Ensemble;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02EB65E98EA5538039B202B4 /* MusicTheoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicTheoryTests.swift; sourceTree = "<group>"; };
+		0B9EBA1243725BB381BC1EC4 /* EnsembleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnsembleApp.swift; sourceTree = "<group>"; };
+		16A7FE3318CED6604D3187CE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		17F38177D64B0DF6E78D0207 /* VoiceLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceLayout.swift; sourceTree = "<group>"; };
+		1DAD41F27727708BDD9E0003 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		28A6653C33D9DC188A014268 /* SynthEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynthEngine.swift; sourceTree = "<group>"; };
+		3427EDE2C30DDCADC7854347 /* DebugHarness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHarness.swift; sourceTree = "<group>"; };
+		4FAD1B6DE0CB3208C1F75BAF /* ProgramNoteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramNoteService.swift; sourceTree = "<group>"; };
+		4FD68548A11BF9C1CB34DBBC /* SelfTestHarness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTestHarness.swift; sourceTree = "<group>"; };
+		5CF906503427CEF6E1B6E32D /* EmptyStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStageView.swift; sourceTree = "<group>"; };
+		637FF9911E98022C07034DD2 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		68A04E1B431D93DFC9D9E463 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		690B29642E94730D43AA70B5 /* ScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreView.swift; sourceTree = "<group>"; };
+		7459526B6EB0C53D0435FAF1 /* EnsembleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EnsembleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		787428522F9BF2803A7227B6 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		80577F12AB375E127CE7CEEE /* VoiceChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceChipView.swift; sourceTree = "<group>"; };
+		836A45D012A0A708AC4B58F5 /* ProgramNoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramNoteTests.swift; sourceTree = "<group>"; };
+		9E1D8BEA9AFBB0FD515B4ED5 /* MusicTheory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicTheory.swift; sourceTree = "<group>"; };
+		9F89032E49FFEF7B6F3961D8 /* WindowMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowMappingTests.swift; sourceTree = "<group>"; };
+		A43F394B257EF2E932256517 /* SynthEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynthEngineTests.swift; sourceTree = "<group>"; };
+		A771EF1DBFD438695CABE3CB /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		B588DBA62AECA25E1BC8208D /* WindowScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowScanner.swift; sourceTree = "<group>"; };
+		C05E9E89D81517CADFC05AAF /* Ensemble.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ensemble.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA71E9D0FFDD1AD1DCCE4EF1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		EE462BA1B91C4B587818966F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2883DE95200A95DECF148162 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				4FAD1B6DE0CB3208C1F75BAF /* ProgramNoteService.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		311F6B19506368C6A77CEC1E /* EnsembleTests */ = {
+			isa = PBXGroup;
+			children = (
+				637FF9911E98022C07034DD2 /* AppModelTests.swift */,
+				02EB65E98EA5538039B202B4 /* MusicTheoryTests.swift */,
+				836A45D012A0A708AC4B58F5 /* ProgramNoteTests.swift */,
+				A43F394B257EF2E932256517 /* SynthEngineTests.swift */,
+				9F89032E49FFEF7B6F3961D8 /* WindowMappingTests.swift */,
+			);
+			path = EnsembleTests;
+			sourceTree = "<group>";
+		};
+		350C44D4313FB981D85E2698 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				68A04E1B431D93DFC9D9E463 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3FAA1B811A2F76E18150002A /* Music */ = {
+			isa = PBXGroup;
+			children = (
+				9E1D8BEA9AFBB0FD515B4ED5 /* MusicTheory.swift */,
+				28A6653C33D9DC188A014268 /* SynthEngine.swift */,
+			);
+			path = Music;
+			sourceTree = "<group>";
+		};
+		A28227E3C50852F38DCE2ABC /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				16A7FE3318CED6604D3187CE /* AppModel.swift */,
+				A771EF1DBFD438695CABE3CB /* Voice.swift */,
+				B588DBA62AECA25E1BC8208D /* WindowScanner.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		A804AB70D499A7C2B5B7CE9D /* Ensemble */ = {
+			isa = PBXGroup;
+			children = (
+				2883DE95200A95DECF148162 /* AI */,
+				A28227E3C50852F38DCE2ABC /* Model */,
+				3FAA1B811A2F76E18150002A /* Music */,
+				350C44D4313FB981D85E2698 /* Resources */,
+				E14B2E5B011EC862EB88D130 /* Views */,
+				3427EDE2C30DDCADC7854347 /* DebugHarness.swift */,
+				0B9EBA1243725BB381BC1EC4 /* EnsembleApp.swift */,
+				4FD68548A11BF9C1CB34DBBC /* SelfTestHarness.swift */,
+			);
+			path = Ensemble;
+			sourceTree = "<group>";
+		};
+		CE4E963FFDD665CD8C0B1675 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C05E9E89D81517CADFC05AAF /* Ensemble.app */,
+				7459526B6EB0C53D0435FAF1 /* EnsembleTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E14B2E5B011EC862EB88D130 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EE462BA1B91C4B587818966F /* Components.swift */,
+				5CF906503427CEF6E1B6E32D /* EmptyStageView.swift */,
+				1DAD41F27727708BDD9E0003 /* MainView.swift */,
+				690B29642E94730D43AA70B5 /* ScoreView.swift */,
+				787428522F9BF2803A7227B6 /* SidebarView.swift */,
+				CA71E9D0FFDD1AD1DCCE4EF1 /* Theme.swift */,
+				80577F12AB375E127CE7CEEE /* VoiceChipView.swift */,
+				17F38177D64B0DF6E78D0207 /* VoiceLayout.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FACD5A74A30D84F124645F9C = {
+			isa = PBXGroup;
+			children = (
+				A804AB70D499A7C2B5B7CE9D /* Ensemble */,
+				311F6B19506368C6A77CEC1E /* EnsembleTests */,
+				CE4E963FFDD665CD8C0B1675 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		821BBC73A01F64123671D58E /* EnsembleTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAE87C39E80D151108B41735 /* Build configuration list for PBXNativeTarget "EnsembleTests" */;
+			buildPhases = (
+				4F8F6B4D4A5BC3FF8C65E6F8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				875D435DF1A1F8AD5AE4FC93 /* PBXTargetDependency */,
+			);
+			name = EnsembleTests;
+			packageProductDependencies = (
+			);
+			productName = EnsembleTests;
+			productReference = 7459526B6EB0C53D0435FAF1 /* EnsembleTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9837D658CBD2C903824F286D /* Ensemble */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 54185D324BA68789BDF2C95F /* Build configuration list for PBXNativeTarget "Ensemble" */;
+			buildPhases = (
+				BB2B188EDADB9F8516A964C9 /* Sources */,
+				C419559DE39591B1FF0284B7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ensemble;
+			packageProductDependencies = (
+			);
+			productName = Ensemble;
+			productReference = C05E9E89D81517CADFC05AAF /* Ensemble.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		712547320BFB381448628DC0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					821BBC73A01F64123671D58E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					9837D658CBD2C903824F286D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 21CDBC70471D1B5663362B0A /* Build configuration list for PBXProject "Ensemble" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FACD5A74A30D84F124645F9C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CE4E963FFDD665CD8C0B1675 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9837D658CBD2C903824F286D /* Ensemble */,
+				821BBC73A01F64123671D58E /* EnsembleTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C419559DE39591B1FF0284B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A77151D313A230E300815FC9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4F8F6B4D4A5BC3FF8C65E6F8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CCF1E9D8CD8E086B7D47EF9 /* AppModelTests.swift in Sources */,
+				349A94F21C371FB984C4F64E /* MusicTheoryTests.swift in Sources */,
+				33D7B7A8BF5BD27D5504AD5B /* ProgramNoteTests.swift in Sources */,
+				AD9AA1DEA919B6AA7F9F2F14 /* SynthEngineTests.swift in Sources */,
+				3C7BEA5BA7F36AA3A27D4F81 /* WindowMappingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB2B188EDADB9F8516A964C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96F7778116F3FE3550E8BFCE /* AppModel.swift in Sources */,
+				09078C3970D8CA917C8FFAE6 /* Components.swift in Sources */,
+				6356BCBFA2B5C07F5DF71D12 /* DebugHarness.swift in Sources */,
+				ED3FFF6154B262FE2177AE60 /* EmptyStageView.swift in Sources */,
+				847FCE7DA447A3608F1649BD /* EnsembleApp.swift in Sources */,
+				CF709AFDDD0DEA9F00044908 /* MainView.swift in Sources */,
+				57205C4244715E475599207A /* MusicTheory.swift in Sources */,
+				3FAE1D28AAF1FC21AE608A73 /* ProgramNoteService.swift in Sources */,
+				4415E2020C0A2EB814F7BC98 /* ScoreView.swift in Sources */,
+				B3CC67B4900BD3B0CEFAEB5D /* SelfTestHarness.swift in Sources */,
+				82F8DDE8EC67153478B953A8 /* SidebarView.swift in Sources */,
+				C6928E5620A2ADE8D9C90087 /* SynthEngine.swift in Sources */,
+				B73102A0CA43185F72E2FAE8 /* Theme.swift in Sources */,
+				7E90EDA0133DEF25BF742103 /* Voice.swift in Sources */,
+				C48F735037D277F3B8486E0C /* VoiceChipView.swift in Sources */,
+				B633C96A7D0F49ED19D93014 /* VoiceLayout.swift in Sources */,
+				943A567B2496DB3C9C1A0915 /* WindowScanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		875D435DF1A1F8AD5AE4FC93 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9837D658CBD2C903824F286D /* Ensemble */;
+			targetProxy = 6C04553A5FDE1E67E46CA5A4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		251661EAB58BF9247E2FCFCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Ensemble;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSMultipleInstancesProhibited = YES;
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Made locally for the Mac.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ensemble.mac;
+				PRODUCT_NAME = Ensemble;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+			};
+			name = Debug;
+		};
+		4AE81D0BC419DB7CBDBC4E22 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ensemble.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ensemble.app/Contents/MacOS/Ensemble";
+			};
+			name = Debug;
+		};
+		71594F80928684F459EA8838 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.ensemble.mac.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ensemble.app/Contents/MacOS/Ensemble";
+			};
+			name = Release;
+		};
+		D67A6AE930D033867A3006FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LM_FILTER_WARNINGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D6AC3416139E9EACD50A0B50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LM_FILTER_WARNINGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DFA0073182A4CA6A0C4D9002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Ensemble;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSMultipleInstancesProhibited = YES;
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Made locally for the Mac.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.ensemble.mac;
+				PRODUCT_NAME = Ensemble;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21CDBC70471D1B5663362B0A /* Build configuration list for PBXProject "Ensemble" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6AC3416139E9EACD50A0B50 /* Debug */,
+				D67A6AE930D033867A3006FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		54185D324BA68789BDF2C95F /* Build configuration list for PBXNativeTarget "Ensemble" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				251661EAB58BF9247E2FCFCB /* Debug */,
+				DFA0073182A4CA6A0C4D9002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FAE87C39E80D151108B41735 /* Build configuration list for PBXNativeTarget "EnsembleTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4AE81D0BC419DB7CBDBC4E22 /* Debug */,
+				71594F80928684F459EA8838 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 712547320BFB381448628DC0 /* Project object */;
+}
