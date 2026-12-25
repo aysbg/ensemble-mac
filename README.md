@@ -34,7 +34,7 @@ No permissions. No account. No network.
 
 ## Try it
 
-1. Open `dist/Ensemble.app` and one or more other windows. On a quiet desktop, press **Open a TextEdit window**.
+1. Build and open Ensemble (see below) with one or more other windows open. On a quiet desktop, press **Open a TextEdit window**.
 2. Drag or resize a real window and listen: pitch follows vertical position, pan follows horizontal position, body follows size.
 3. Click a voice card to inspect it; press **S** to solo, **Esc** to clear.
 
@@ -60,7 +60,7 @@ xcodebuild -project Ensemble.xcodeproj -scheme Ensemble -configuration Release \
   -destination 'platform=macOS' -derivedDataPath build/DerivedData build
 ```
 
-A Release build is at [`dist/Ensemble.app`](dist/Ensemble.app) (arm64, ad-hoc signed). Tests and QA evidence are in [`docs/qa/`](docs/qa), including 50 passing unit tests, self-test logs, performance and contrast checks.
+The Release build is written to `build/DerivedData/Build/Products/Release/Ensemble.app` (arm64, ad-hoc signed). Tests and QA evidence are in [`docs/qa/`](docs/qa), including 50 passing unit tests, self-test logs, performance and contrast checks.
 
 ## Limits worth knowing
 
