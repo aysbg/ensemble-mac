@@ -1,0 +1,49 @@
+== Clean checkout verification ==
+commit: 592afb24979b67b8ffe128b828744ce3bc139ce3
+date: Fri Dec 25 11:50:37 CET 2026
+== xcodegen generate ==
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/bogdan/Sites/Projects/ai_agent_mac_app/build/clean-checkout/Ensemble.xcodeproj
+xcodegen_exit=0
+== unit tests ==
+Test Suite 'WindowMappingTests' passed at 2026-12-25 11:50:49.367.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Suite 'WindowScannerTests' started at 2026-12-25 11:50:49.367.
+Test Case '-[EnsembleTests.WindowScannerTests testRejectsNonLayerZeroTinyAndOffscreenWindows]' started.
+Test Case '-[EnsembleTests.WindowScannerTests testRejectsNonLayerZeroTinyAndOffscreenWindows]' passed (0.003 seconds).
+Test Case '-[EnsembleTests.WindowScannerTests testRejectsOwnProcessAndSystemChrome]' started.
+Test Case '-[EnsembleTests.WindowScannerTests testRejectsOwnProcessAndSystemChrome]' passed (0.000 seconds).
+Test Case '-[EnsembleTests.WindowScannerTests testSortsLargestFirstAndCapsAtEight]' started.
+Test Case '-[EnsembleTests.WindowScannerTests testSortsLargestFirstAndCapsAtEight]' passed (0.001 seconds).
+Test Suite 'WindowScannerTests' passed at 2026-12-25 11:50:49.372.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'EnsembleTests.xctest' passed at 2026-12-25 11:50:49.372.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.688 (0.701) seconds
+Test Suite 'All tests' passed at 2026-12-25 11:50:49.372.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.688 (0.702) seconds
+2026-12-25 11:50:49.672 xcodebuild[61139:5348452] [MT] IDETestOperationsObserverDebug: 1.957 elapsed -- Testing started completed.
+2026-12-25 11:50:49.672 xcodebuild[61139:5348452] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 11:50:49.672 xcodebuild[61139:5348452] [MT] IDETestOperationsObserverDebug: 1.957 sec, +1.957 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/bogdan/Sites/Projects/ai_agent_mac_app/build/clean-checkout/build/DerivedData/Logs/Test/Test-Ensemble-2026.12.25_11-50-37-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+test_pipeline_exit=0
+== release build ==
+PruneExplicitPrecompiledModules /Users/bogdan/Sites/Projects/ai_agent_mac_app/build/clean-checkout/build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bogdan/Sites/Projects/ai_agent_mac_app/build/clean-checkout/build/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bogdan/Sites/Projects/ai_agent_mac_app/build/clean-checkout/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+release_pipeline_exit=0
+== swift warnings in clean build ==
+== release app ==
+drwxr-xr-x 3 bogdan staff 96 Dec 25 11:51 build/DerivedData/Build/Products/Release/Ensemble.app

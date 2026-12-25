@@ -29,7 +29,7 @@
 - Edge cases checked: empty, min 900×620, large 1680×1040, dark/light, no-AI fallback, audio-error injection, paused, held, solo, 8-voice cap (10 helper windows + real windows → 8 voices), full-screen freeze + round-trip, persistence across relaunch, menu bar light/dark, Reduce Motion off override + motion sequence.
 - Performance: Release idle top samples **4.4–4.9%** (1 s), ~**15.8%** with a window moving, RSS ~104 MB (`docs/qa/performance.log`). Fixed 23% idle CPU caused by trail idle equality bug and optimized synth trig.
 - Release build: **`dist/Ensemble.app`** (arm64, ad-hoc signed, Info icon, Foundation Models linked weakly). Launches via `open`; in-app snapshot from Release exit 0.
-- Clean checkout build/test: see `docs/qa/clean-build.log` (performed after final commit).
+- Clean checkout build/test: `build/clean-checkout` cloned at commit `592afb2`; `xcodegen generate` exit 0; **50 tests pass**; Release build success; zero Swift warnings; log `docs/qa/clean-build.log`.
 - Screenshots curated in `shots/01`–`18`; raw QA in `shots/raw/` (ignored).
 
 ## Final known limitations (all in ISSUES.md / NEEDS_HUMAN.md / README)
