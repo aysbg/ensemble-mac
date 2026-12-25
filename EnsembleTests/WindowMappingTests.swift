@@ -94,12 +94,34 @@ final class WindowMappingTests: XCTestCase {
         voices = VoiceMapper.map(windows: [window(id: 1, frame: start)], geometry: geometry, mood: .sunroom, previous: voices)
         XCTAssertEqual(voices[0].trail.count, 1)
 
-        for step in 1...20 {
+        for step in 1...30 {
             let frame = start.offsetBy(dx: CGFloat(step) * 30, dy: 0)
             voices = VoiceMapper.map(windows: [window(id: 1, frame: frame)], geometry: geometry, mood: .sunroom, previous: voices)
         }
         XCTAssertEqual(voices[0].trail.count, VoiceMapper.trailLimit)
-        XCTAssertEqual(voices[0].trail.last?.x ?? -1, geometry.normalizedPoint(for: start.offsetBy(dx: 600, dy: 0)).x, accuracy: 0.0001)
+        XCTAssertEqual(voices[0].trail.last?.x ?? -1, geometry.normalizedPoint(for: start.offsetBy(dx: 900, dy: 0)).x, accuracy: 0.0001)
+    }
+
+    func testTrailFadesAfterWindowStops() {
+        let start = CGRect(x: 100, y: 100, width: 300, height: 200)
+        var voices = VoiceMapper.map(windows: [window(id: 1, frame: start)], geometry: geometry, mood: .sunroom)
+        for step in 1...8 {
+            let frame = start.offsetBy(dx: CGFloat(step) * 40, dy: 0)
+            voices = VoiceMapper.map(windows: [window(id: 1, frame: frame)], geometry: geometry, mood: .sunroom, previous: voices)
+        }
+        XCTAssertGreaterThan(voices[0].trail.count, 2)
+        let stopped = start.offsetBy(dx: 320, dy: 0)
+        // One scan at rest does not remove anything yet (idle 1 ... 9).
+        for _ in 0..<9 {
+            voices = VoiceMapper.map(windows: [window(id: 1, frame: stopped)], geometry: geometry, mood: .sunroom, previous: voices)
+        }
+        let beforeFade = voices[0].trail.count
+        voices = VoiceMapper.map(windows: [window(id: 1, frame: stopped)], geometry: geometry, mood: .sunroom, previous: voices)
+        XCTAssertLessThan(voices[0].trail.count, beforeFade, "Trail should begin fading after the idle threshold")
+        for _ in 0..<30 {
+            voices = VoiceMapper.map(windows: [window(id: 1, frame: stopped)], geometry: geometry, mood: .sunroom, previous: voices)
+        }
+        XCTAssertTrue(voices[0].trail.isEmpty, "Trail should disappear a few seconds after the window stops")
     }
 
     func testMapperCapsAtMaximumVoices() {

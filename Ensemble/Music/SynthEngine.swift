@@ -65,8 +65,12 @@ final class SynthRenderer {
 
         var freq: Float = 0
         var targetFreq: Float = 0
-        var pan: Float = 0
-        var targetPan: Float = 0
+        // Constant-power pan gains, smoothed per sample. Kept as gains so the
+        // render loop does not need cos/sin for panning on every sample.
+        var leftGain: Float = 0.70710678
+        var rightGain: Float = 0.70710678
+        var targetLeftGain: Float = 0.70710678
+        var targetRightGain: Float = 0.70710678
         var gain: Float = 0
         var targetGain: Float = 0
         var audible: Float = 1
@@ -156,7 +160,10 @@ final class SynthRenderer {
 
                 slot.targetEnv = 1
                 slot.targetFreq = targetFreq
-                slot.targetPan = min(max(target.pan, -1), 1)
+                let pan = min(max(target.pan, -1), 1)
+                let angle = (pan + 1.0) * Float.pi / 4.0
+                slot.targetLeftGain = cos(angle)
+                slot.targetRightGain = sin(angle)
                 slot.targetGain = max(0, target.gain)
                 slot.targetAudible = target.audible ? 1 : 0
                 slot.targetPartials = partials
@@ -170,7 +177,8 @@ final class SynthRenderer {
                     slot.id = target.id
                     slot.env = 0
                     slot.freq = targetFreq
-                    slot.pan = slot.targetPan
+                    slot.leftGain = slot.targetLeftGain
+                    slot.rightGain = slot.targetRightGain
                     slot.gain = slot.targetGain
                     slot.audible = slot.targetAudible
                     slot.partials = partials
@@ -216,7 +224,8 @@ final class SynthRenderer {
 
                     // Smooth continuous parameters.
                     slot.freq += (slot.targetFreq - slot.freq) * freqSmoothing
-                    slot.pan += (slot.targetPan - slot.pan) * panSmoothing
+                    slot.leftGain += (slot.targetLeftGain - slot.leftGain) * panSmoothing
+                    slot.rightGain += (slot.targetRightGain - slot.rightGain) * panSmoothing
                     slot.gain += (slot.targetGain - slot.gain) * gainSmoothing
                     slot.audible += (slot.targetAudible - slot.audible) * panSmoothing
                     slot.partials.a += (slot.targetPartials.a - slot.partials.a) * partialSmoothing
@@ -236,17 +245,24 @@ final class SynthRenderer {
                     slot.phase += twoPi * slot.freq * vibrato / sr
                     if slot.phase > twoPi { slot.phase -= twoPi }
 
-                    let phase = slot.phase
-                    let wave = slot.partials.a * sin(phase)
-                        + slot.partials.b * sin(phase * 2)
-                        + slot.partials.c * sin(phase * 3)
-                        + slot.partials.d * sin(phase * 4)
+                    // Four harmonics from one sin/cos pair. sin(2x), sin(3x)
+                    // and sin(4x) use the standard multiple-angle identities,
+                    // cutting the per-voice trig cost in half versus four sinf
+                    // calls while producing the same additive waveform.
+                    let s1 = sin(slot.phase)
+                    let c1 = cos(slot.phase)
+                    let s2 = 2.0 * s1 * c1
+                    let s3 = s1 * (3.0 - 4.0 * s1 * s1)
+                    let s4 = 2.0 * s2 * (1.0 - 2.0 * s1 * s1)
+                    let wave = slot.partials.a * s1
+                        + slot.partials.b * s2
+                        + slot.partials.c * s3
+                        + slot.partials.d * s4
 
                     let amp = slot.env * slot.gain * slot.audible * shimmer
                     if amp > 0.00001 || slot.env > 0 {
-                        let angle = (slot.pan + 1.0) * Float.pi / 4.0
-                        leftSample += wave * amp * cos(angle)
-                        rightSample += wave * amp * sin(angle)
+                        leftSample += wave * amp * slot.leftGain
+                        rightSample += wave * amp * slot.rightGain
                     }
 
                     if slot.targetEnv == 0, slot.env <= 0.00001 {

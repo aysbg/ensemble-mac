@@ -3,8 +3,10 @@ import SwiftUI
 struct SidebarView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     private var theme: EnsembleTheme { EnsembleTheme(colorScheme: colorScheme) }
+    private var reduceMotion: Bool { Motion.reduce(systemReduceMotion) }
 
     var body: some View {
         GeometryReader { proxy in
@@ -131,7 +133,7 @@ struct SidebarView: View {
                             .offset(x: model.isPlaying ? 0 : 1.5)
                     }
                 }
-                .buttonStyle(PlainPlayButtonStyle())
+                .buttonStyle(PlainPlayButtonStyle(reduceMotion: reduceMotion))
                 .accessibilityIdentifier("toggle-playback")
                 .accessibilityLabel(model.isPlaying ? "Pause live score" : "Play live score")
                 .accessibilityHint("Space bar")
@@ -216,11 +218,13 @@ struct SidebarView: View {
         if model.audioError != nil { return "AUDIO ERROR" }
         if !model.isPlaying { return "PAUSED" }
         if model.isHeld { return "HELD" }
+        if model.isFullScreenFrozen { return "FROZEN" }
         return "LIVE"
     }
 
     private var statusHint: String {
         if model.isHeld { return "H to release · Space to pause" }
+        if model.isFullScreenFrozen { return "Full screen · voices return when you exit" }
         if model.isPlaying { return "Space to pause · H to hold" }
         return "Space to play"
     }
@@ -237,7 +241,9 @@ private struct MoodRow: View {
     let action: () -> Void
 
     @State private var hovering = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+
+    private var reduceMotion: Bool { Motion.reduce(systemReduceMotion) }
 
     var body: some View {
         Button(action: action) {
@@ -368,11 +374,13 @@ private struct SelectedVoiceInspector: View {
 // MARK: - Helpers
 
 private struct PlainPlayButtonStyle: ButtonStyle {
+    let reduceMotion: Bool
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.94 : 1.0)
+            .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.94 : 1.0))
             .opacity(configuration.isPressed ? 0.88 : 1.0)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 

@@ -13,7 +13,24 @@ final class DebugHarness {
     /// Snapshot launches must be deterministic: the user's keyboard (or an
     /// automation host) must not be able to pause or hold the app mid-capture.
     static var isSnapshotRun: Bool {
-        ProcessInfo.processInfo.arguments.contains("--snapshot")
+        let args = ProcessInfo.processInfo.arguments
+        return args.contains("--snapshot") || args.contains("--sequence")
+    }
+
+    private static func log(_ line: String) {
+        print(line)
+        fflush(stdout)
+        guard let path = ProcessInfo.processInfo.environment["ENSEMBLE_QA_REPORT"] else { return }
+        let url = URL(fileURLWithPath: path)
+        let data = (line + "\n").data(using: .utf8) ?? Data()
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if let handle = try? FileHandle(forWritingTo: url) {
+            handle.seekToEndOfFile()
+            handle.write(data)
+            try? handle.close()
+        } else {
+            try? data.write(to: url, options: .atomic)
+        }
     }
 
     func startIfRequested(model: AppModel) {
@@ -21,6 +38,10 @@ final class DebugHarness {
         didStart = true
 
         let args = ProcessInfo.processInfo.arguments
+        if let sequenceIndex = args.firstIndex(of: "--sequence"), sequenceIndex + 1 < args.count {
+            startSequence(directory: args[sequenceIndex + 1], args: args, model: model)
+            return
+        }
         guard let snapshotIndex = args.firstIndex(of: "--snapshot"), snapshotIndex + 1 < args.count else {
             return
         }
@@ -36,8 +57,18 @@ final class DebugHarness {
             if let windowSize {
                 Self.setWindowSize(windowSize)
             }
+            let fullscreen = ProcessInfo.processInfo.environment["ENSEMBLE_QA_FULLSCREEN"] == "1" || ProcessInfo.processInfo.arguments.contains("--fullscreen")
+            let roundtrip = ProcessInfo.processInfo.environment["ENSEMBLE_QA_FULLSCREEN_ROUNDTRIP"] == "1"
+            if fullscreen || roundtrip {
+                NSApp.windows.first(where: { $0.title == "Ensemble" && !($0 is NSPanel) })?.toggleFullScreen(nil)
+            }
+            if roundtrip {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.7) {
+                    NSApp.windows.first(where: { $0.title == "Ensemble" && !($0 is NSPanel) })?.toggleFullScreen(nil)
+                }
+            }
             Self.apply(scenario: scenario, model: model)
-            let minimum = delay ?? (scenario == "empty" ? 0.9 : 0.7)
+            let minimum = delay ?? (roundtrip ? 5.8 : (fullscreen ? 3.0 : (scenario == "empty" ? 0.9 : 0.7)))
             let started = Date()
             Self.waitForQuiet(model: model, started: started, minimum: minimum) {
                 Self.bringToFront()
@@ -46,6 +77,39 @@ final class DebugHarness {
                     fflush(stdout)
                     model.shutdown()
                     exit(0)
+                }
+            }
+        }
+    }
+
+    /// QA animation capture: applies the scenario, then writes N real window
+    /// frames at a fixed interval relative to launch. Used to inspect motion,
+    /// trails, and fade behavior without Screen Recording permission.
+    private func startSequence(directory: String, args: [String], model: AppModel) {
+        let scenario = value(after: "--scenario", in: args) ?? "default"
+        let start = Double(value(after: "--sequence-start", in: args) ?? "") ?? 1.4
+        let interval = max(0.06, Double(value(after: "--sequence-interval", in: args) ?? "") ?? 0.14)
+        let frameCount = max(1, min(24, Int(value(after: "--sequence-frames", in: args) ?? "") ?? 6))
+        let dirURL = URL(fileURLWithPath: directory, isDirectory: true)
+        try? FileManager.default.createDirectory(at: dirURL, withIntermediateDirectories: true)
+        let launchDate = Date()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
+            Self.apply(scenario: scenario, model: model)
+        }
+        for index in 0..<frameCount {
+            let target = launchDate.addingTimeInterval(start + Double(index) * interval)
+            let delay = max(0.05, target.timeIntervalSinceNow)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                Self.bringToFront()
+                let name = String(format: "frame-%02d.png", index)
+                Self.capture(path: dirURL.appendingPathComponent(name).path, model: model, scenario: scenario)
+                if index == frameCount - 1 {
+                    fflush(stdout)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                        model.shutdown()
+                        exit(0)
+                    }
                 }
             }
         }
@@ -133,7 +197,7 @@ final class DebugHarness {
         default:
             break
         }
-        print("ENSEMBLE_HARNESS scenario=\(scenario) voices=\(model.voices.count) mood=\(model.mood.rawValue) playing=\(model.isPlaying) audioError=\(model.audioError ?? "nil") held=\(model.isHeld) solo=\(model.soloedVoiceID.map(String.init) ?? "none") noteSource=\(model.noteSource.rawValue) title=\(model.pieceTitle)")
+        Self.log("ENSEMBLE_HARNESS scenario=\(scenario) voices=\(model.voices.count) mood=\(model.mood.rawValue) playing=\(model.isPlaying) audioError=\(model.audioError ?? "nil") held=\(model.isHeld) solo=\(model.soloedVoiceID.map { String($0) } ?? "none") noteSource=\(model.noteSource.rawValue) title=\(model.pieceTitle)")
     }
 
     private static func bringToFront() {
@@ -182,7 +246,13 @@ final class DebugHarness {
         do {
             try data.write(to: url, options: .atomic)
             let pixelSize = "\(rep.pixelsWide)x\(rep.pixelsHigh)"
-            print("ENSEMBLE_HARNESS wrote \(path) pixels=\(pixelSize) scenario=\(scenario) voices=\(model.voices.count) title=\(model.pieceTitle) noteSource=\(model.noteSource.rawValue)")
+            Self.log("ENSEMBLE_HARNESS wrote \(path) pixels=\(pixelSize) scenario=\(scenario) voices=\(model.voices.count) title=\(model.pieceTitle) noteSource=\(model.noteSource.rawValue)")
+            if ProcessInfo.processInfo.environment["ENSEMBLE_QA_VOICES"] == "1" {
+                let parts = model.voices.map { voice in
+                    "\(voice.appName):\(voice.noteName):trail\(voice.trail.count):x\(String(format: "%.3f", voice.unitPoint.x)):y\(String(format: "%.3f", voice.unitPoint.y))"
+                }
+                Self.log("ENSEMBLE_HARNESS voices " + parts.joined(separator: " | "))
+            }
         } catch {
             fputs("ENSEMBLE_HARNESS write failed: \(error)\n", stderr)
         }

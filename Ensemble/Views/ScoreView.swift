@@ -3,8 +3,9 @@ import SwiftUI
 struct ScoreView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
+    private var reduceMotion: Bool { Motion.reduce(systemReduceMotion) }
     private var theme: EnsembleTheme { EnsembleTheme(colorScheme: colorScheme) }
 
     var body: some View {
@@ -29,7 +30,7 @@ struct ScoreView: View {
 
                 if !reduceMotion {
                     VoiceTrailsView(voices: model.voices, stage: stage, theme: theme)
-                        .equatable()
+                        .frame(width: size.width, height: size.height, alignment: .topLeading)
                 }
 
                 if model.voices.isEmpty {
@@ -137,6 +138,7 @@ struct ScoreView: View {
     private var stageLabel: String {
         if model.isHeld { return "Held score" }
         if !model.isPlaying { return "Paused score" }
+        if model.isFullScreenFrozen { return "Full-screen score" }
         if model.voices.isEmpty { return "Quiet score" }
         return "Live score"
     }
@@ -145,6 +147,7 @@ struct ScoreView: View {
         if model.audioError != nil { return "AUDIO ERROR" }
         if !model.isPlaying { return "PAUSED" }
         if model.isHeld { return "HELD" }
+        if model.isFullScreenFrozen { return "FROZEN" }
         if model.voices.isEmpty { return "WAITING" }
         return "LISTENING"
     }
@@ -153,6 +156,7 @@ struct ScoreView: View {
         if model.audioError != nil { return theme.accent }
         if !model.isPlaying { return theme.muted }
         if model.isHeld { return theme.ochre }
+        if model.isFullScreenFrozen { return theme.ochre }
         if model.voices.isEmpty { return theme.muted }
         return theme.accent
     }
@@ -330,14 +334,10 @@ private struct StaffBackground: View {
 
 // MARK: - Trails
 
-private struct VoiceTrailsView: View, Equatable {
+private struct VoiceTrailsView: View {
     let voices: [Voice]
     let stage: CGRect
     let theme: EnsembleTheme
-
-    static func == (lhs: VoiceTrailsView, rhs: VoiceTrailsView) -> Bool {
-        lhs.voices == rhs.voices && lhs.stage == rhs.stage && lhs.theme.colorScheme == rhs.theme.colorScheme
-    }
 
     var body: some View {
         Canvas { context, _ in
@@ -358,11 +358,11 @@ private struct VoiceTrailsView: View, Equatable {
                         y: stage.minY + b.y * stage.height
                     ))
                     let progress = Double(index) / Double(points.count - 1)
-                    let opacity = 0.05 + 0.34 * progress
+                    let opacity = 0.12 + 0.55 * progress
                     context.stroke(
                         path,
                         with: .color(color.opacity(opacity)),
-                        style: StrokeStyle(lineWidth: 1.3, lineCap: .round, dash: [1.5, 3.5])
+                        style: StrokeStyle(lineWidth: 2.2, lineCap: .round, dash: [2.4, 5.0])
                     )
                 }
             }

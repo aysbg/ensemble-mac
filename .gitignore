@@ -16,3 +16,5 @@ shots/raw/
 build/
 build-*/
 *.xcresult
+dist/
+prototypes/window_all_probe

@@ -45,6 +45,57 @@
 - **Included:** live window voices; moods; play/pause; volume; hold; select/solo; on-device program note; menu bar extra; keyboard shortcuts; empty/loading/error states; light/dark; Reduce Motion; VoiceOver.
 - **Excluded:** recording/export, MIDI, custom scales, window control, permissions, accounts, updates. These would dilute the core and add untestable surface.
 
-## D10 — Release target: macOS 15+, built with Xcode 27
-- **Decision:** Deployment target 15.0, Swift 5 language mode, no third-party dependencies.
-- **Why:** Broad enough for modern Macs, allows `@Observable`, `MenuBarExtra`, `onKeyPress`. Foundation Models is gated at runtime with `#available(macOS 26.0, *)`.
+## D10 — Release target: macOS 27+, built with Xcode 27
+- **Decision:** Deployment target 27.0, Swift 5 language mode, no third-party dependencies. (Initially set to 15.0; changed during build, see D11.)
+- **Why:** Current OS, native APIs, no compatibility shims. Foundation Models is still availability-gated in source.
+
+
+## D11 — Target macOS 27 to use the non-deprecated audio connect API
+- **Decision:** Raise deployment target from 15.0 to 27.0 and call `AVAudioEngine.connectNode(_:to:format:)`.
+- **Why:** macOS 27 marks `connect(_:to:format:)` deprecated; the replacement is only available in 27. A 15+ target would either emit a deprecation warning or require an availability shim around a deprecated call. Clean build and current-OS correctness won.
+- **Tradeoff:** Older Macs cannot run this build. The app is arm64, built and tested on macOS 27.3.
+
+## D12 — Custom NSStatusItem + NSPopover instead of SwiftUI MenuBarExtra
+- **Decision:** Own the status item in AppDelegate with a hand-drawn template pane glyph and a 304×336 popover hosting MenuBarView.
+- **Why:** SwiftUI `MenuBarExtra` exposed an `NSStatusBarButton` with no target/action; unattended clicks did nothing. The AppKit item is fully testable (`performClick`, panel open, AX presses) and allows reopening the main scene after close.
+- **Tradeoff:** More AppKit lifecycle code; light/dark QA override must be pushed into the hosted view explicitly. Normal appearance still follows the system.
+
+## D13 — Static menu command titles and toggle-safe actions
+- **Decision:** Score and Mood menus use static titles (“Play/Pause Live Score”, “Hold or Release Chord”, etc.) and never disable items based on transient state.
+- **Why:** SwiftUI `Commands` did not re-evaluate an `@Observable` model; state-dependent titles and `.disabled` values stayed frozen from launch. Static titles avoid misleading UI. Toggle methods are idempotent/safe when there is no voice or selection.
+- **Tradeoff:** Menu items cannot show a checkmark or grey out when unavailable. Dynamic status is carried by the rail, badge and menu bar panel.
+
+## D14 — Full-screen behavior: freeze the last ensemble
+- **Decision:** In native full screen (own Space), if WindowServer returns no external windows, keep the last live voices and mark them FROZEN; resume on exit. If the user had no voices, the empty state remains.
+- **Why:** Native full screen removes other Spaces’ windows from the on-screen list. Letting the score empty would make full screen useless for its main purpose. Freezing is truthful and keeps the music going.
+- **Tradeoff:** Window geometry is not live while in full screen. This is labeled in the rail and badge, not hidden.
+
+## D15 — Motion model: 24-sample trails with idle fade, canonical rest
+- **Decision:** Trails keep 24 samples (2.4 s at 0.12 s scan). At rest for 9 ticks they begin pruning one point per tick; an empty trail has `idle = 0` and stays empty until movement. On movement after a fade, a new trail starts from the last known point. Reduce Motion hides the canvas and springs.
+- **Why:** 12 samples were largely hidden under the chip; trails persisted forever. Canonical rest also fixed a CPU bug where changing idle counters forced 10 Hz SwiftUI updates and audio target pushes even on a static desktop.
+- **Tradeoff:** The trail is subtle by design; it is a fade tail, not a glow. QA needed a motion override because the test Mac has system Reduce Motion enabled.
+
+## D16 — Performance: optimized additive synth and 0.12 s window scan
+- **Decision:** Derive four harmonics from one sin/cos pair with multiple-angle identities; smooth left/right pan gains instead of per-sample trig; scan windows at 0.12 s.
+- **Why:** Release idle CPU was 18–23% (ps) after the first renderer. Steady-state top samples after fixes: 4.4–4.9% idle, ~15.8% with a window in motion; RSS ~104 MB.
+- **Tradeoff:** Temperatures/frequencies are quantized to 0.12 s scans; the spring and audio glides hide the step. Synth remains intentionally simple ambient additive, not a full sampler.
+
+## D17 — App sandbox disabled for this local build
+- **Decision:** Ship the local build without App Sandbox entitlement.
+- **Why:** The unattended in-app QA harness must write PNGs and logs to the project folder. The app itself uses no network APIs, no user file access, no TCC-protected APIs, and writes only its own UserDefaults. Sandbox was not required for any core feature.
+- **Tradeoff:** Less defense in depth than a sandboxed build. A distribution build could re-enable sandbox and route QA snapshots into the container; that path was not implemented.
+
+## D18 — QA strategy: in-process self-test, no XCUITest
+- **Decision:** Remove the XCUITest target; use `--self-test` in the app plus `--snapshot` / `--sequence` harnesses.
+- **Why:** The XCUITest runner failed to load its test bundle on this Xcode 27 install (dlopen 3588), and System Events is denied. In-process tests can post real NSEvents, press AX elements, open the real status item/popover, click the real play button, close and reopen the window. Snapshot/sequence modes capture real theme-frame pixels without Screen Recording permission.
+- **Tradeoff:** Harness code ships in the Debug/Release binary behind launch arguments. Production behavior is unaffected unless those arguments are passed. AX checks require the host to yield activation; the final unattended run explicitly skips them when it does not. A full active run is preserved in `docs/qa/selftest-full-ax.log`.
+
+## D19 — Accessibility labels and contrast palette
+- **Decision:** Add stable accessibility identifiers and labels/values/hints to all custom controls; darken light faint/accent/ochre and dark faint; keep text on flat surfaces.
+- **Why:** Contrast measurements found failures (faint 3.25–3.73, ochre 2.98, accent 4.05–4.45). AX traversal showed SwiftUI Text exposes its string through AXValue (not AXLabel); every custom control exposes AXButton/AXSlider with a label, and AXPress works.
+- **Tradeoff:** Accent is a deeper brick (#B34223) and ochre a darker bronze (#8A601E) than the first mockup. They retain the warm paper identity and now pass 4.5:1 for small text.
+
+## D20 — Audio verification without ears
+- **Decision:** Verify the synth by deterministic offline rendering tests (signal RMS, fade, hard-pan, mute, solo) and a real `SynthEngine` start/stop test, plus app-level “audio running” checks. Do not claim a subjective listening review.
+- **Why:** The unattended agent cannot hear output. These tests catch silence, channel errors, stuck voices, and engine failure; they cannot judge timbre taste or loudness on real speakers.
+- **Tradeoff:** Subjective sound quality remains a human check, listed in NEEDS_HUMAN.md.

@@ -26,8 +26,9 @@ Drag any window across the desktop. In Ensemble, that window's card glides acros
 - No all-caps body copy. No huge marketing headline inside the app.
 
 ### Color
-Light: paper `#F7F2E7`, rail `#EFE7D8`, ink `#1B2430`, muted `#6F6758`, hairline `#D6CCBA`, vermilion `#C14827`, teal `#2E6F6A`, ochre `#B5842F`, slate blue `#3E5C86`.
-Dark: ink-charcoal `#111820`, rail `#0C1218`, surface `#17212B`, cream `#F2EADB`, muted `#A3A39B`, hairline `#2A3642`, vermilion `#F07A54`, teal `#63B7AC`, ochre `#E0B35A`, slate `#7EA0CC`.
+Light (as shipped, tuned for text contrast): paper `#F7F2E7`, rail `#EFE7D8`, surface `#FBF7EE`, ink `#1B2430`, muted `#6F6758`, faint `#706654`, hairline `#D6CCBA`, vermilion `#B34223`, teal `#2E6F6A`, ochre `#8A601E`, slate blue `#3E5C86`, rose `#A84A5E`.
+Dark (as shipped): paper `#111820`, rail `#0C1218`, surface `#17212B`, cream `#F2EADB`, muted `#A3A39B`, faint `#85919D`, hairline `#2A3642`, vermilion `#F07A54`, teal `#63B7AC`, ochre `#E0B35A`, slate `#7EA0CC`, rose `#D9869B`.
+The light accent, ochre and faint tones were darkened after the first render so 9–10 pt labels clear 4.5:1 on paper, rail and surface (measured ratios in ISSUES.md).
 No purple-blue gradient, no glowing orbs, no glass cards. Flat planes and hairline rules. Color is used as a voice identity and an accent, not decoration.
 
 ### Motion
@@ -46,7 +47,7 @@ Warm, consonant, ambient. Each mood is a different pentatonic scale and instrume
 Long attacks, long releases, large-hall reverb, soft saturation. No drums. No harsh high end. Master output starts at a comfortable level.
 
 ### Icon
-A midnight-ink squircle containing a four-pane window in cream, with each pane holding a small colored waveform / note (vermilion, teal, ochre, slate). The lower-right pane is offset like a voice stepping forward. Reads at 16 px and looks at home between Music and Notes. No letter E, no sparkle.
+A midnight-ink squircle with a subtle inner rim and a cream four-pane window. Each pane is a voice colour (vermilion, teal, ochre, slate) with three cream equalizer bars that rise from a shared baseline. The icon reads at 16 px and looks at home between Music and Notes. No letter E, no sparkle. Generated at 2048 px by `Tools/generate_icon.py`, downsampled to every macOS icon slot.
 
 ## Alternatives explored
 - **B Oscilloscope**: near-black CRT, neon green, monospaced, radar rings and a waveform strip. Distinct, but reads as a generic cyberpunk utility, and the radar is a less direct mapping of the desktop.
@@ -67,3 +68,18 @@ The concept is "your desktop as a score". Paper, staff rules, a pitch axis, and 
 
 ## Anti-goals
 Not a window manager. Not a system monitor. Not a chat client. Not a music player. Not a visualizer of audio already playing. No fake data, no placeholders, no upsell, no settings maze.
+
+
+## As-built notes (after Phase 4 QA)
+- **Deployment target:** macOS 27.0. macOS 27 replaced `AVAudioEngine.connect(_:to:format:)` with the throwing `connectNode`; supporting older systems would require the deprecated path and a compiler warning. This build is for current Macs.
+- **Menu bar:** a custom AppKit `NSStatusItem` with a hand-drawn template pane glyph, and an `NSPopover` hosting `MenuBarView` (304×336). This replaced SwiftUI `MenuBarExtra`, whose status button could not be driven or inspected in unattended QA.
+- **Window chrome:** hidden title bar with full-size content; the theme frame is captured in screenshots so the real traffic lights and rounded shape appear. The window is draggable by background, resizable from 900×620, and persists its frame.
+- **Compact rail:** below 700 pt height the subtitle and “The field” guide are hidden, type and spacing tighten, and the transport stays on screen at 900×620.
+- **Empty state:** “Quiet score” kicker, title “Sunroom quiet”, badge “WAITING”, a short explanation, and one real action: open a starter document in TextEdit so a voice appears.
+- **Full screen:** native full screen puts the app in its own Space, where the WindowServer lists no other app windows. The last live ensemble is kept frozen and audible; the badge reads FROZEN and the rail explains that voices return on exit. Leaving full screen resumes live updates. Verified with a full-screen round-trip capture.
+- **Motion:** voice chips spring to new positions (response ≈0.52 s, damping 0.86). Trails hold up to 24 samples (2.4 s at the 0.12 s scan interval), begin fading after 0.9 s at rest, and disappear completely. A static, fully faded voice compares equal scan-to-scan, so the UI and audio targets are not touched when nothing changes.
+- **Reduce Motion:** system Reduce Motion hides trails and removes spring/press animations. The QA Mac has Reduce Motion enabled; a QA-only launch override (`ENSEMBLE_FORCE_MOTION=1`) was used to capture and inspect the motion sequence. The system setting is always honored in normal launches.
+- **Audio:** additive 4-harmonic synth (harmonic amplitudes per instrument, vibrato, shimmer, constant-power pan, soft saturation) into a large-hall reverb. Harmonically related partials use multiple-angle identities from one sin/cos pair. 12 voice slots; 0.035…0.15 gain per voice; linear attack 1.35 s / release 1.9 s. Process exits cleanly with the engine stopped.
+- **Program note:** Foundation Models `@Generable` title + one-sentence note when macOS 26+ and Apple Intelligence are available; otherwise a deterministic “field note” that still names the scale and open apps. UI labels the two sources ON-DEVICE vs FIELD NOTE. Generation is debounced by a semantic key (mood, voice count, unique app names), so moving windows does not rewrite the note.
+- **Accessibility:** buttons have labels/values/hints and stable identifiers. Text is exposed by SwiftUI as AXStaticText with its string in AXValue. Every animation has a Reduce Motion branch. Contrast check is in `docs/qa/contrast.md`.
+- **No permissions; unsandboxed local build:** the app reads only WindowServer geometry/owner/pid and writes only its own UserDefaults; it never accesses network APIs, user files, microphone or camera. Sandbox was disabled so the unattended QA harness can write screenshots to the project folder; the shipping build has no sandbox entitlement.

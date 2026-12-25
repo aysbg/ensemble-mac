@@ -1,0 +1,61 @@
+SELFTEST WINDOW 0 title=Ensemble class=AppKitWindow frame={{824, 451}, {1180, 760}} visible=true key=false main=false level=0
+SELFTEST WINDOW 1 title=Item-0 class=NSStatusBarWindow frame={{2375, 1662}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 2 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 3 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 4 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 5 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 6 title= class=NSStatusBarWindow frame={{-1728, 1084}, {38, 33}} visible=true key=false main=false level=25
+SELFTEST WINDOW 7 title= class=NSStatusBarWindow frame={{-1728, 1084}, {38, 33}} visible=true key=false main=false level=25
+SELFTEST WINDOW 8 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 9 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 10 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST WINDOW 11 title= class=NSStatusBarWindow frame={{0, -30}, {38, 30}} visible=true key=false main=false level=25
+SELFTEST BEGIN voices=7 mood=sunroom playing=true audioError=nil
+SELFTEST INFO host did not yield activation; posted events use self-test mode
+SELFTEST PASS audio initially running
+SELFTEST KEY 'space' keyWindow=nil main=false key=false active=false
+SELFTEST PASS space pauses
+SELFTEST KEY 'space' keyWindow=nil main=false key=false active=false
+SELFTEST PASS space resumes
+SELFTEST KEY 'h' keyWindow=nil main=false key=false active=false
+SELFTEST PASS H holds
+SELFTEST KEY 'h' keyWindow=nil main=false key=false active=false
+SELFTEST PASS H releases
+SELFTEST KEY 's' keyWindow=nil main=false key=false active=false
+SELFTEST PASS S solos selected voice
+SELFTEST KEY 's' keyWindow=nil main=false key=false active=false
+SELFTEST PASS S releases solo
+SELFTEST KEY '' keyWindow=nil main=false key=false active=false
+SELFTEST PASS Escape clears selection
+SELFTEST KEY '2' keyWindow=nil main=false key=false active=false
+SELFTEST PASS 2 selects Dusk
+SELFTEST KEY '3' keyWindow=nil main=false key=false active=false
+SELFTEST PASS 3 selects Deep
+SELFTEST KEY '4' keyWindow=nil main=false key=false active=false
+SELFTEST PASS 4 selects Playful
+SELFTEST KEY '1' keyWindow=nil main=false key=false active=false
+SELFTEST PASS 1 selects Sunroom
+SELFTEST PASS Score menu exists
+SELFTEST MENU items: Play/Pause Live Score | Hold or Release Chord |  | Solo Selected Voice | Clear Solo and Selection |  | Write a New Program Note
+SELFTEST PASS menu Play/Pause toggles
+SELFTEST PASS menu Play/Pause toggles back
+SELFTEST PASS menu Hold holds
+SELFTEST PASS menu Hold releases
+SELFTEST PASS menu Solo solos
+SELFTEST PASS menu Clear clears
+SELFTEST MENU mood: Sunroom | Dusk | Deep | Playful |  | Next Mood | Previous Mood
+SELFTEST PASS menu Dusk mood
+SELFTEST PASS menu Next Mood
+SELFTEST PASS menu Previous Mood
+SELFTEST PASS menu Sunroom mood
+SELFTEST SKIP main-window AX button checks (unattended host did not yield activation)
+SELFTEST MOUSE click target centerInWindow=(52.0, 140.0) ringFrame={{26, 594}, {52, 52}} flipped=true
+SELFTEST PASS mouse click pauses
+SELFTEST PASS mouse click resumes
+SELFTEST PASS menu bar: status item button found
+SELFTEST MENUBAR status window title=Item-0 frame={{2375, 1662}, {38, 30}} windowNumber=4294967296 button=NSStatusBarButton target=Optional(<Ensemble.AppDelegate: 0x7936900140>) action=Optional(togglePopover:)
+SELFTEST MENUBAR visible panels: ["_NSPopoverWindow  {{2229, 1304}, {330, 362}}"]
+SELFTEST PASS menu bar: panel opened
+SELFTEST MENUBAR snapshot wrote /Users/bogdan/Sites/Projects/ai_agent_mac_app/shots/raw/menubar-dark.png pixels=608x672
+SELFTEST SKIP menu bar button checks (unattended host did not yield activation)
+SELFTEST RESULT PASS voices=7 playing=true mood=sunroom audioError=nil

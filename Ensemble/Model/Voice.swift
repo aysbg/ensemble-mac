@@ -21,6 +21,9 @@ struct Voice: Identifiable, Equatable, Sendable {
     var instrument: Instrument
     /// Recent normalized positions, oldest first, newest last.
     var trail: [CGPoint]
+    /// Consecutive scans with no movement. Used to let the comet tail fade
+    /// away a moment after the window stops.
+    var trailIdleTicks: Int = 0
 
     var noteName: String { MusicTheory.noteName(forMIDI: midi) }
 
@@ -40,7 +43,8 @@ struct Voice: Identifiable, Equatable, Sendable {
 }
 
 enum VoiceMapper {
-    static let trailLimit = 12
+    static let trailLimit = 24
+    static let trailIdleTicksBeforeFade = 9
 
     static func map(
         windows: [WindowInfo],
@@ -69,16 +73,45 @@ enum VoiceMapper {
                 mood: mood
             )
 
-            var trail = previousByID[window.id]?.trail ?? []
-            if let last = trail.last {
-                let dx = last.x - unit.x
-                let dy = last.y - unit.y
-                if dx * dx + dy * dy > 0.000004 {
+            let previousVoice = previousByID[window.id]
+            var trail: [CGPoint]
+            var idle: Int
+
+            if let previousVoice {
+                trail = previousVoice.trail
+                idle = previousVoice.trailIdleTicks
+                let reference = trail.last ?? previousVoice.unitPoint
+                let dx = reference.x - unit.x
+                let dy = reference.y - unit.y
+                let moved = dx * dx + dy * dy > 0.000004
+
+                if moved {
+                    if trail.isEmpty {
+                        // The old comet tail has faded. Start a new one from the
+                        // last known point so the first movement is visible.
+                        trail = [previousVoice.unitPoint]
+                    }
                     trail.append(unit)
+                    idle = 0
+                } else if trail.isEmpty {
+                    // Canonical resting state. Keeping idle at zero here is
+                    // important: it makes a static voice compare equal scan
+                    // after scan, so the UI and audio targets stay untouched.
+                    idle = 0
+                } else {
+                    idle += 1
+                    if idle > trailIdleTicksBeforeFade {
+                        trail.removeFirst()
+                        if trail.isEmpty {
+                            idle = 0
+                        }
+                    }
                 }
             } else {
                 trail = [unit]
+                idle = 0
             }
+
             if trail.count > trailLimit {
                 trail.removeFirst(trail.count - trailLimit)
             }
@@ -95,7 +128,8 @@ enum VoiceMapper {
                     unitPoint: unit,
                     colorIndex: color,
                     instrument: instrument,
-                    trail: trail
+                    trail: trail,
+                    trailIdleTicks: idle
                 )
             )
         }

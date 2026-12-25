@@ -1,0 +1,9 @@
+Ensemble Release performance check (optimized synth)
+date: Fri Dec 25 11:47:04 CET 2026
+idle top samples (1s):
+  59474  4.4    0:00.61    103.5m   19
+  59474  4.9    0:00.66    103.5m   18
+  59474  4.8    0:00.71    103.1m    9
+idle ps: 9.7 105600
+moving window top sample:
+  59474 15.8    0:01.01    105.0m   10

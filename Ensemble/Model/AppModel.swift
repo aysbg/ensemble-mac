@@ -12,6 +12,10 @@ final class AppModel {
     private(set) var volume: Double
     private(set) var isPlaying: Bool
     private(set) var isHeld: Bool = false
+    /// True while the app is in its own full-screen Space. The window server
+    /// no longer lists other apps there, so the last live ensemble is kept
+    /// frozen and audible until the user leaves full screen.
+    private(set) var isFullScreenFrozen: Bool = false
 
     /// The voices currently on the field (live, or frozen while held).
     private(set) var voices: [Voice] = []
@@ -115,12 +119,12 @@ final class AppModel {
 
         refreshWindows(forceNote: true)
 
-        let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: 0.12, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.refreshWindows()
             }
         }
-        timer.tolerance = 0.02
+        timer.tolerance = 0.025
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
     }
@@ -148,6 +152,16 @@ final class AppModel {
             mood: mood,
             previous: liveVoices
         )
+        if windows.isEmpty, Self.isMainWindowFullScreen() {
+            liveVoices = voices
+            if !isFullScreenFrozen {
+                isFullScreenFrozen = true
+            }
+            return
+        }
+        if isFullScreenFrozen {
+            isFullScreenFrozen = false
+        }
         liveVoices = mapped
 
         guard !isHeld else { return }
@@ -157,6 +171,12 @@ final class AppModel {
         reconcileSelection()
         pushTargets()
         scheduleNoteIfNeeded(force: forceNote)
+    }
+
+    private static func isMainWindowFullScreen() -> Bool {
+        NSApp.windows.contains { window in
+            window.title == "Ensemble" && !(window is NSPanel) && window.styleMask.contains(.fullScreen)
+        }
     }
 
     private func reconcileSelection() {

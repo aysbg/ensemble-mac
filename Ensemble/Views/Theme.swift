@@ -37,7 +37,7 @@ struct EnsembleTheme {
             surface = Color(hex: 0x17212B)
             ink = Color(hex: 0xF2EADB)
             muted = Color(hex: 0xA3A39B)
-            faint = Color(hex: 0x7C8791)
+            faint = Color(hex: 0x85919D)
             hairline = Color(hex: 0x2A3642)
             hairlineSoft = Color(hex: 0x1F2A34)
             accent = Color(hex: 0xF07A54)
@@ -54,12 +54,12 @@ struct EnsembleTheme {
             surface = Color(hex: 0xFBF7EE)
             ink = Color(hex: 0x1B2430)
             muted = Color(hex: 0x6F6758)
-            faint = Color(hex: 0x897E6B)
+            faint = Color(hex: 0x706654)
             hairline = Color(hex: 0xD6CCBA)
             hairlineSoft = Color(hex: 0xE3DACB)
-            accent = Color(hex: 0xC14827)
+            accent = Color(hex: 0xB34223)
             teal = Color(hex: 0x2E6F6A)
-            ochre = Color(hex: 0xB5842F)
+            ochre = Color(hex: 0x8A601E)
             slate = Color(hex: 0x3E5C86)
             rose = Color(hex: 0xA84A5E)
             shadow = Color(hex: 0x1B2430, opacity: 0.13)
@@ -92,6 +92,24 @@ struct EnsembleTheme {
 
     func kickerFont() -> Font {
         .system(size: 9.5, weight: .bold)
+    }
+}
+
+enum Motion {
+    /// QA hook for verifying the Reduce Motion branches without changing a
+    /// system accessibility setting. The system value is always honored.
+    static var forcedReduceMotion: Bool {
+        ProcessInfo.processInfo.environment["ENSEMBLE_FORCE_REDUCE_MOTION"] == "1"
+    }
+
+    static var forcedMotion: Bool {
+        ProcessInfo.processInfo.environment["ENSEMBLE_FORCE_MOTION"] == "1"
+    }
+
+    static func reduce(_ system: Bool) -> Bool {
+        if forcedReduceMotion { return true }
+        if forcedMotion { return false }
+        return system
     }
 }
 

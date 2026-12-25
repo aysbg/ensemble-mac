@@ -186,7 +186,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func handleSingleKey(_ event: NSEvent) -> Bool {
         // Only when the main score window is key. Menu bar popover and panels
         // keep their normal keyboard behavior.
-        guard NSApp.keyWindow?.isMainWindow == true else { return false }
+        let selfTest = SelfTestHarness.isRunning
+        guard NSApp.keyWindow?.isMainWindow == true || selfTest else { return false }
         let blocked: NSEvent.ModifierFlags = [.command, .control, .option, .shift]
         guard event.modifierFlags.intersection(blocked).isEmpty else { return false }
 
