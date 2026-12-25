@@ -77,3 +77,7 @@ The Release build is written to `build/DerivedData/Build/Products/Release/Ensemb
 - [`DECISIONS.md`](DECISIONS.md) — tradeoffs
 - [`ISSUES.md`](ISSUES.md) — every QA finding, fix and open limitation
 - [`NEEDS_HUMAN.md`](NEEDS_HUMAN.md) · [`PROGRESS.md`](PROGRESS.md)
+
+## License
+
+Source-available under the **MIT + NO CLAUDE License (MITNC-1.0)** (`LicenseRef-MITNC-1.0`). Free to use, modify, and sell — except by Anthropic, PBC and its affiliates. See [`LICENSE`](LICENSE). Not OSI-approved open source; GitHub classifies it as "Other".
