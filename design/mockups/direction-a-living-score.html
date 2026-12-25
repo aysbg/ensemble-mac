@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#D8D1C2;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}
+.window{width:1320px;height:840px;background:#F7F2E7;border-radius:14px;box-shadow:0 30px 80px rgba(34,28,18,.28),0 4px 14px rgba(34,28,18,.18);display:flex;overflow:hidden;position:relative;color:#1B2430}
+.sidebar{width:310px;background:#EFE7D8;border-right:1px solid #D6CCBA;padding:34px 28px 26px;display:flex;flex-direction:column;position:relative}
+.traffic{position:absolute;top:14px;left:16px;display:flex;gap:8px}.traffic i{width:12px;height:12px;border-radius:50%;background:#C9BFAE;display:block}
+.brand{margin-top:18px;display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border:1.5px solid #1B2430;border-radius:6px;position:relative}
+.mark:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px solid #1B2430}.mark:after{content:"";position:absolute;top:55%;left:0;right:0;border-top:1.5px solid #1B2430}
+.mark i{position:absolute;left:4px;top:4px;width:9px;height:9px;background:#D95D39;border-radius:2px}
+.wordmark{font-family:"Iowan Old Style",Georgia,serif;font-size:23px;letter-spacing:.16em;font-weight:600}
+.sub{font-family:"Iowan Old Style",Georgia,serif;font-style:italic;font-size:14px;color:#716B5D;margin:18px 0 0;line-height:1.45}
+.rule{height:1px;background:#D6CCBA;margin:24px 0 18px}
+.kicker{font-size:10px;letter-spacing:.17em;font-weight:700;color:#8A7E69;text-transform:uppercase;margin-bottom:12px}
+.mood{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid #DED5C5;cursor:default}
+.mood .num{font-size:10px;color:#A49884;width:12px}.mood .name{font-family:"Iowan Old Style",Georgia,serif;font-size:22px;font-weight:500;flex:1}
+.mood .desc{font-size:10px;color:#8A7E69;width:118px;line-height:1.25}
+.mood.active .name{color:#C14827;font-weight:700}
+.mood.active:after{content:"";width:6px;height:6px;border-radius:50%;background:#C14827;margin-left:4px}
+.voice-inspector{margin-top:auto;border-top:1px solid #D6CCBA;padding-top:16px}
+.voice-inspector h4{font-family:"Iowan Old Style",Georgia,serif;font-size:17px;margin:0 0 4px;font-weight:600}
+.voice-inspector p{font-size:11px;line-height:1.5;color:#716B5D;margin:0}
+.controls{padding-top:16px;border-top:1px solid #D6CCBA;margin-top:16px}
+.playrow{display:flex;align-items:center;gap:14px}
+.play{width:52px;height:52px;border-radius:50%;background:#1B2430;color:#F7F2E7;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 0 rgba(27,36,48,.18)}
+.playlabel{font-size:12px;font-weight:650;letter-spacing:.04em}.playsub{font-size:10px;color:#8A7E69;margin-top:2px}
+.vol{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:10px;color:#8A7E69}.line{height:2px;background:#D2C7B4;flex:1;position:relative}.line i{position:absolute;left:62%;top:-4px;width:10px;height:10px;border-radius:50%;background:#1B2430}
+.main{flex:1;position:relative;overflow:hidden}
+.main:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(to bottom,transparent 0,transparent 63px,rgba(27,36,48,.075) 63px,rgba(27,36,48,.075) 64px),
+ repeating-linear-gradient(to right,transparent 0,transparent 159px,rgba(27,36,48,.04) 159px,rgba(27,36,48,.04) 160px);}
+.topbar{position:absolute;top:0;left:0;right:0;height:86px;padding:30px 38px 0;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(27,36,48,.12)}
+.kicker2{font-size:10px;letter-spacing:.18em;color:#8A7E69;font-weight:700}
+.title{font-family:"Iowan Old Style",Georgia,serif;font-size:34px;line-height:1;margin-top:7px;font-weight:500}
+.title em{font-style:italic;color:#C14827}
+.meta{font-size:11px;color:#716B5D;text-align:right;line-height:1.7}.meta b{color:#1B2430;letter-spacing:.06em}
+.axis-y{position:absolute;left:20px;top:116px;bottom:150px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;letter-spacing:.14em;color:#9A8E7A}
+.axis-x{position:absolute;left:80px;right:38px;bottom:116px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.14em;color:#9A8E7A}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;background:#FBF7EE;border:1px solid rgba(27,36,48,.22);border-radius:7px;box-shadow:0 3px 0 rgba(27,36,48,.10),0 10px 20px rgba(27,36,48,.08);white-space:nowrap}
+.chip .ic{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px}
+.chip .nm{font-size:11px;font-weight:650}.chip .nt{font-size:9px;letter-spacing:.08em;color:#8A7E69;margin-top:1px}
+.c1 .ic{background:#D95D39}.c2 .ic{background:#2E6F6A}.c3 .ic{background:#B5842F}.c4 .ic{background:#3E5C86}
+.c1{border-color:rgba(217,93,57,.75);box-shadow:0 0 0 5px rgba(217,93,57,.10),0 3px 0 rgba(27,36,48,.10),0 10px 20px rgba(27,36,48,.08)}
+.trail{position:absolute;inset:0;pointer-events:none}
+.program{position:absolute;left:80px;right:38px;bottom:34px;border-top:1px solid rgba(27,36,48,.18);padding-top:14px;display:flex;gap:16px;align-items:flex-start}
+.program .ai{font-size:9px;letter-spacing:.12em;font-weight:700;color:#2E6F6A;border:1px solid rgba(46,111,106,.45);border-radius:20px;padding:3px 8px;white-space:nowrap;margin-top:2px}
+.program .note{font-family:"Iowan Old Style",Georgia,serif;font-style:italic;font-size:17px;line-height:1.35;color:#3B3A36;flex:1}
+.program .note b{font-style:normal;font-weight:600;color:#1B2430}
+.program .refresh{font-size:16px;color:#8A7E69}
+.holdbadge{position:absolute;right:38px;top:72px;font-size:9px;letter-spacing:.14em;font-weight:700;color:#C14827;border:1px solid rgba(193,72,39,.4);border-radius:20px;padding:4px 9px;background:rgba(247,242,231,.7)}
+</style></head><body>
+<div class="window">
+  <aside class="sidebar">
+    <div class="traffic"><i></i><i></i><i></i></div>
+    <div class="brand"><div class="mark"><i></i></div><div class="wordmark">ENSEMBLE</div></div>
+    <p class="sub">A living score for your desktop. Every window is a voice.</p>
+    <div class="rule"></div>
+    <div class="kicker">Mood</div>
+    <div class="mood active"><span class="num">1</span><span class="name">Sunroom</span><span class="desc">bright bells, glass, open air</span></div>
+    <div class="mood"><span class="num">2</span><span class="name">Dusk</span><span class="desc">warm strings, slow tide</span></div>
+    <div class="mood"><span class="num">3</span><span class="name">Deep</span><span class="desc">low drones, felt piano</span></div>
+    <div class="mood"><span class="num">4</span><span class="name">Playful</span><span class="desc">mallets, plucks, quick light</span></div>
+    <div class="voice-inspector">
+      <div class="kicker">Selected voice</div>
+      <h4>Xcode <span style="font-weight:400;color:#8A7E69">· D5</span></h4>
+      <p>High and left of centre. 38% left. Body from a large window. Press S to solo.</p>
+    </div>
+    <div class="controls">
+      <div class="playrow"><div class="play">Ⅱ</div><div><div class="playlabel">LIVE</div><div class="playsub">Space to pause · H to hold</div></div></div>
+      <div class="vol"><span>VOL</span><div class="line"><i></i></div><span>62</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="kicker2">Live score</div><div class="title">Sunroom <em>quartet</em></div></div>
+      <div class="meta"><b>4 VOICES</b><br>D major pentatonic · 9:41</div>
+    </div>
+    <div class="holdbadge">LISTENING</div>
+    <div class="axis-y"><span>D6</span><span>D5</span><span>D4</span><span>D3</span></div>
+    <div class="axis-x"><span>← LEFT</span><span>CENTRE</span><span>RIGHT →</span></div>
+    <svg class="trail" viewBox="0 0 1010 840" preserveAspectRatio="none">
+      <defs><linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#D95D39" stop-opacity="0"/><stop offset="1" stop-color="#D95D39" stop-opacity=".55"/></linearGradient></defs>
+      <path d="M170 420 C 250 380, 310 250, 390 214" fill="none" stroke="url(#t1)" stroke-width="1.5" stroke-dasharray="2 5"/>
+    </svg>
+    <div class="chip c1" style="left:382px;top:180px"><span class="ic">X</span><div><div class="nm">Xcode</div><div class="nt">D5 · −38 L</div></div></div>
+    <div class="chip c2" style="left:700px;top:268px"><span class="ic">S</span><div><div class="nm">Safari</div><div class="nt">A4 · +22 R</div></div></div>
+    <div class="chip c3" style="left:474px;top:510px"><span class="ic">N</span><div><div class="nm">Notes</div><div class="nt">F#4 · −12 L</div></div></div>
+    <div class="chip c4" style="left:760px;top:566px"><span class="ic">M</span><div><div class="nm">Music</div><div class="nt">D4 · +31 R</div></div></div>
+    <div class="program"><span class="ai">ON-DEVICE</span><div class="note"><b>Sunroom Resonance.</b> Bright bells settle into glass as four windows lean into the light, each one a voice in a small, unfurling chord.</div><span class="refresh">↻</span></div>
+  </main>
+</div>
+</body></html>
